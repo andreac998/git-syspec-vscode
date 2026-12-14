@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "specs": {
+    "mode": "remote",
+    "url": "https://github.com/andreac998/Git-SySpec-specs.git",
+    "pinnedRef": "main",
+    "resolvedCommit": "dd665e68f6aabd82b092daab70bd661eb56c0c1b",
+    "specRoots": [
+      "specs/18-v09-vscode-editor-integration.md"
+    ],
+    "filters": {
+      "include": [
+        "**/*"
+      ],
+      "exclude": [
+        "**/*.swp",
+        "**/*.tmp",
+        "**/*~",
+        "**/.DS_Store",
+        "**/.git/**",
+        "**/Thumbs.db",
+        ".git/**"
+      ],
+      "symlinkPolicy": "exclude"
+    },
+    "filterFingerprint": "569cbf77087f3db9d834f4b22e4e0e5335bc9f4ae2e8bcee1bf19e6978c573cc"
+  },
+  "historyLimit": 20,
+  "mappings": [
+    {
+      "specPath": "specs/18-v09-vscode-editor-integration.md",
+      "kind": "file",
+      "specSha256": "886489b3baa17bda5157c350b7a3277f3aad30220a4e7b5baf2d76b9616f4f4b",
+      "specCommitSha": "dd665e68f6aabd82b092daab70bd661eb56c0c1b",
+      "filterFingerprint": "569cbf77087f3db9d834f4b22e4e0e5335bc9f4ae2e8bcee1bf19e6978c573cc",
+      "commitSha": "9c2950307426e3756a9199f27371cd1b251e0582",
+      "markedAt": "2026-12-14T21:47:16Z",
+      "files": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/release.yml",
+        ".gitignore",
+        ".vscodeignore",
+        "LICENSE",
+        "README.md",
+        "package.json",
+        "resources/icon.svg",
+        "schemas/syspec.v1.schema.json",
+        "src/cli.ts",
+        "src/documents.ts",
+        "src/extension.ts",
+        "src/tree.ts",
+        "test/cli.test.ts",
+        "tsconfig.json"
+      ]
+    }
+  ]
+}
