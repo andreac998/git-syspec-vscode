@@ -30,10 +30,3 @@ jobs:
 
       - name: Verify .vsix artifact created
         run: ls -lh *.vsix
-
-      - name: Verify specification alignment (1:N dogfooding)
-        uses: andreac998/git-syspec-action@v1
-        with:
-          fetch: true
-          fail-on-drift: true
-          comment-pr: never

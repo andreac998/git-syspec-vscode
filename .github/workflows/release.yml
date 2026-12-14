@@ -22,16 +22,24 @@ jobs:
       - run: npm run package
 
       - name: Publish to Visual Studio Marketplace (opt-in)
-        if: ${{ secrets.VSCE_PAT != '' }}
         env:
           VSCE_PAT: ${{ secrets.VSCE_PAT }}
-        run: npx @vscode/vsce publish --no-dependencies -p "$VSCE_PAT"
+        run: |
+          if [ -n "$VSCE_PAT" ]; then
+            npx @vscode/vsce publish --no-dependencies -p "$VSCE_PAT"
+          else
+            echo "VSCE_PAT not configured; skipping Visual Studio Marketplace publish."
+          fi
 
       - name: Publish to Open VSX Registry (opt-in)
-        if: ${{ secrets.OVSX_PAT != '' }}
         env:
           OVSX_PAT: ${{ secrets.OVSX_PAT }}
-        run: npx ovsx publish *.vsix -p "$OVSX_PAT"
+        run: |
+          if [ -n "$OVSX_PAT" ]; then
+            npx ovsx publish *.vsix -p "$OVSX_PAT"
+          else
+            echo "OVSX_PAT not configured; skipping Open VSX publish."
+          fi
 
       - name: Attach .vsix to GitHub Release
         uses: softprops/action-gh-release@v2
