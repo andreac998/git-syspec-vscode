@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-test-package:
+    name: Compile, Test & Package .vsix
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Compile and run unit tests
+        run: npm test
+
+      - name: Package .vsix extension
+        run: npm run package
+
+      - name: Verify .vsix artifact created
+        run: ls -lh *.vsix
+
+      - name: Verify specification alignment (1:N dogfooding)
+        uses: andreac998/git-syspec-action@v1
+        with:
+          fetch: true
+          fail-on-drift: true
+          comment-pr: never

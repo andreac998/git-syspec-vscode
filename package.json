@@ -1,0 +1,199 @@
+{
+  "name": "git-syspec-vscode",
+  "displayName": "Git-SySpec",
+  "description": "Live specification drift status, TreeView explorer, zero-checkout spec preview/diff, and .syspec.json IntelliSense for VS Code and Open VSX editors.",
+  "version": "0.1.0",
+  "publisher": "andreac998",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/andreac998/git-syspec-vscode.git"
+  },
+  "homepage": "https://github.com/andreac998/Git-SySpec",
+  "bugs": {
+    "url": "https://github.com/andreac998/git-syspec-vscode/issues"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "SCM Providers",
+    "Linters",
+    "Other"
+  ],
+  "keywords": [
+    "git-syspec",
+    "specifications",
+    "drift",
+    "git",
+    "ai-agents",
+    "mcp"
+  ],
+  "activationEvents": [
+    "workspaceContains:.syspec.json",
+    "onView:syspecExplorer",
+    "onCommand:syspec.initWizard",
+    "onCommand:syspec.checkDrift",
+    "onCommand:syspec.doctor"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "git-syspec",
+          "title": "Git-SySpec",
+          "icon": "resources/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "git-syspec": [
+        {
+          "id": "syspecExplorer",
+          "name": "SySpec Explorer"
+        }
+      ]
+    },
+    "jsonValidation": [
+      {
+        "fileMatch": ".syspec.json",
+        "url": "./schemas/syspec.v1.schema.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "syspec.initWizard",
+        "title": "SySpec: Initialize Repository (Guided Wizard)"
+      },
+      {
+        "command": "syspec.checkDrift",
+        "title": "SySpec: Check Drift",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "syspec.checkDriftFetch",
+        "title": "SySpec: Check Drift (Fetch Remote)",
+        "icon": "$(cloud-download)"
+      },
+      {
+        "command": "syspec.sync",
+        "title": "SySpec: Sync Pinned Ref"
+      },
+      {
+        "command": "syspec.start",
+        "title": "SySpec: Start Building Specification..."
+      },
+      {
+        "command": "syspec.mark",
+        "title": "SySpec: Mark Specification Aligned..."
+      },
+      {
+        "command": "syspec.prune",
+        "title": "SySpec: Prune Merged Proposals"
+      },
+      {
+        "command": "syspec.doctor",
+        "title": "SySpec: Run Doctor Diagnostics"
+      },
+      {
+        "command": "syspec.viewSpec",
+        "title": "View Specification",
+        "icon": "$(file-text)"
+      },
+      {
+        "command": "syspec.viewDiff",
+        "title": "View Specification Diff",
+        "icon": "$(diff)"
+      },
+      {
+        "command": "syspec.markHead",
+        "title": "Mark Aligned with HEAD",
+        "icon": "$(check)"
+      },
+      {
+        "command": "syspec.proposeUpdate",
+        "title": "Propose Spec Update",
+        "icon": "$(git-pull-request)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "syspec.checkDrift",
+          "when": "view == syspecExplorer",
+          "group": "navigation"
+        },
+        {
+          "command": "syspec.checkDriftFetch",
+          "when": "view == syspecExplorer",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "syspec.viewSpec",
+          "when": "view == syspecExplorer && viewItem == syspecSpec",
+          "group": "inline"
+        },
+        {
+          "command": "syspec.viewDiff",
+          "when": "view == syspecExplorer && viewItem == syspecSpec",
+          "group": "inline"
+        },
+        {
+          "command": "syspec.markHead",
+          "when": "view == syspecExplorer && viewItem == syspecSpec",
+          "group": "inline"
+        },
+        {
+          "command": "syspec.proposeUpdate",
+          "when": "view == syspecExplorer && viewItem == syspecSpec"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Git-SySpec",
+      "properties": {
+        "syspec.binaryPath": {
+          "type": "string",
+          "default": "",
+          "description": "Optional explicit path to the git-syspec binary. Leave empty to resolve git-syspec from PATH."
+        },
+        "syspec.autoRefreshOnGitChange": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically refresh drift status when .syspec.json or Git HEAD changes."
+        },
+        "syspec.fetchOnRefresh": {
+          "type": "boolean",
+          "default": false,
+          "description": "Pass --fetch during automatic background refreshes (disabled by default to avoid unexpected network calls)."
+        },
+        "syspec.strictHeuristics": {
+          "type": "boolean",
+          "default": false,
+          "description": "Pass --strict-heuristics to drift checks."
+        },
+        "syspec.timeoutSeconds": {
+          "type": "number",
+          "default": 30,
+          "minimum": 5,
+          "description": "Timeout in seconds for git-syspec CLI invocations."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "npm run compile && node --test out/test/*.test.js",
+    "package": "vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^2.32.0",
+    "typescript": "^5.4.5"
+  }
+}
